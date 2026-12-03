@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, url_for, request
 from flask_bootstrap import Bootstrap5
-from flask_sqlalchemy import SQLAlchemy
+from models import Tarea, Usuario, db
 from flask_login import (
     LoginManager,
     UserMixin,
@@ -25,18 +25,14 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///proyecto.db"
 
 # Inicializar extensiones
 bootstrap = Bootstrap5(app)
-db = SQLAlchemy(app)
+db.init_app(app)
 
 # Configurar Flask-Login
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
 
-# Modelo de usuario
-class Usuario(UserMixin, db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    nombre = db.Column(db.String(80), nullable=False)
-    correo = db.Column(db.String(120), unique=True, nullable=False)
+
 
 
 # Cargar usuario para Flask-Login
