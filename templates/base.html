@@ -1,44 +1,36 @@
-
 <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Mi proyecto{% endblock %}</title>
-    {{ bootstrap.load_css() }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mi proyecto{% endblock %}</title>
+  {{ bootstrap.load_css() }}
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
-        <div class="container">
-            <a class="navbar-brand" href="{{ url_for('index') }}">Mi proyecto</a>
+  <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('index') }}">Mi proyecto</a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="{{ url_for('index') }}">Inicio</a>
+        <a class="nav-link" href="{{ url_for('about') }}">Acerca de</a>
+        <a class="nav-link" href="{{ url_for('contacto') }}">Contacto</a>
+        <a class="nav-link" href="{{ url_for('usuarios') }}">Usuarios</a>
+        <a class="nav-link" href="{{ url_for('lista_tareas') }}">Tareas</a>
+        <a class="nav-link" href="{{ url_for('nueva_tarea') }}">Nueva tarea</a>
+      </div>
+    </div>
+  </nav>
 
-            <div class="navbar-nav">
-                <a class="nav-link" href="{{ url_for('index') }}">Inicio</a>
-                <a class="nav-link" href="{{ url_for('about') }}">Acerca de</a>
-                <a class="nav-link" href="{{ url_for('contacto') }}">Contacto</a>
-                <a class="nav-link" href="{{ url_for('usuarios') }}">Usuarios</a>{% if current_user.is_authenticated %}
-                <a class="nav-link" href="{{ url_for('perfil') }}">Mi perfil</a>
-                <a class="nav-link" href="{{ url_for('logout') }}">Cerrar sesión</a>
-                {% else %}
-                <a class="nav-link" href="{{ url_for('login') }}">Iniciar sesión</a>
-                {% endif %}
-                
-            </div>
-        </div>
-    </nav>
+  <main class="container py-4">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <div class="alert alert-{{ categoria }}" role="alert">{{ mensaje }}</div>
+      {% endfor %}
+    {% endwith %}
 
-    <main class="container py-4">
-        {% with mensajes = get_flashed_messages(with_categories=true) %}
-            {% for categoria, mensaje in mensajes %}
-                <div class="alert alert-{{ categoria }}" role="alert">
-                    {{ mensaje }}
-                </div>
-            {% endfor %}
-        {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
 
-        {% block content %}{% endblock %}
-    </main>
-
-    {{ bootstrap.load_js() }}
+  {{ bootstrap.load_js() }}
 </body>
 </html>

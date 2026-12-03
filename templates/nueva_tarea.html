@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% from 'bootstrap5/form.html' import render_form %}
+
+{% block title %}Nueva tarea{% endblock %}
+
+{% block content %}
+  <h1 class="h3 mb-3">Nueva tarea</h1>
+  {{ render_form(form, novalidate=True) }}
+{% endblock %}

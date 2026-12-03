@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ tarea.titulo }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h1 class="card-title h3">{{ tarea.titulo }}</h1>
+      <p class="card-text mb-1"><strong>Fecha límite:</strong> {{ tarea.fecha_limite or "Sin fecha" }}</p>
+      <p class="card-text"><strong>Estado:</strong> {{ "Completada" if tarea.completada else "Pendiente" }}</p>
+      <a class="btn btn-secondary" href="{{ url_for('lista_tareas') }}">Volver a la lista</a>
+    </div>
+  </div>
+{% endblock %}
