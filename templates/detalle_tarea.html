@@ -9,6 +9,12 @@
       <p class="card-text mb-1"><strong>Fecha límite:</strong> {{ tarea.fecha_limite or "Sin fecha" }}</p>
       <p class="card-text"><strong>Estado:</strong> {{ "Completada" if tarea.completada else "Pendiente" }}</p>
       <a class="btn btn-secondary" href="{{ url_for('lista_tareas') }}">Volver a la lista</a>
+      <a class="btn btn-warning" href="{{ url_for('editar_tarea', id=tarea.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('eliminar_tarea', id=tarea.id) }}" class="d-inline"
+            onsubmit="return confirm('¿Seguro que quieres eliminar esta tarea?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+      </form>
     </div>
   </div>
 {% endblock %}

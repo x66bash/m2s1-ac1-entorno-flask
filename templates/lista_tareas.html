@@ -28,6 +28,7 @@
             <td>{{ "Completada" if tarea.completada else "Pendiente" }}</td>
             <td>
               <a class="btn btn-sm btn-outline-primary" href="{{ url_for('detalle_tarea', id=tarea.id) }}">Ver</a>
+              <a class="btn btn-sm btn-outline-warning" href="{{ url_for('editar_tarea', id=tarea.id) }}">Editar</a>
             </td>
           </tr>
         {% endfor %}

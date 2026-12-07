@@ -15,6 +15,7 @@ from flask_login import (
 )
 
 from forms import ContactoForm, TareaForm
+from flask_wtf.csrf import CSRFProtect
 
 # Configuración inicial
 load_dotenv()
@@ -25,6 +26,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///proyecto.db"
 
 # Inicializar extensiones
 bootstrap = Bootstrap5(app)
+csrf = CSRFProtect(app)
 db.init_app(app)
 
 # Configurar Flask-Login
@@ -145,11 +147,33 @@ def lista_tareas():
     tareas = Tarea.query.order_by(Tarea.id).all()
     return render_template("lista_tareas.html", tareas=tareas)
 
-
 @app.route("/tareas/<int:id>")
 def detalle_tarea(id):
     tarea = db.get_or_404(Tarea, id)
     return render_template("detalle_tarea.html", tarea=tarea)
+
+
+@app.route("/tareas/<int:id>/editar", methods=["GET", "POST"])
+def editar_tarea(id):
+    tarea = db.get_or_404(Tarea, id)
+    form = TareaForm(obj=tarea)
+
+    if form.validate_on_submit():
+        tarea.titulo = form.titulo.data
+        tarea.fecha_limite = form.fecha_limite.data
+        db.session.commit()
+        flash("Cambios guardados.", "success")
+        return redirect(url_for("lista_tareas"))
+
+    return render_template("editar_tarea.html", form=form, tarea=tarea)
+
+@app.route("/tareas/<int:id>/eliminar", methods=["POST"])
+def eliminar_tarea(id):
+    tarea = db.get_or_404(Tarea, id)
+    db.session.delete(tarea)
+    db.session.commit()
+    flash("Tarea eliminada.", "success")
+    return redirect(url_for("lista_tareas"))
 
 
 # Ejecutar la aplicación
