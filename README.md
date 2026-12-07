@@ -48,6 +48,21 @@ http://127.0.0.1:5000/
 - `requirements.txt`: dependencias.
 - `.gitignore`: archivos excluidos de Git.
 
+## Actividad clave 3: Lista de tareas
+
+Aplicación web desarrollada con Flask para crear, visualizar, editar y eliminar tareas.
+
+**Regla de negocio:** una tarea no se puede completar sin tener una fecha límite.
+
+### Cómo ejecutar el proyecto
+
+1. Activa el entorno virtual.
+2. Copia `.env.example` como `.env` y escribe tu SECRET_KEY.
+3. Ejecuta:
+
+```bash
+flask --app app run --debug
+
 ## Autor
 Flores Gutierrez Christopher.
 
